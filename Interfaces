@@ -1,0 +1,11 @@
+1. Interface does not contain the constructor because as it does not hold the instance variable's.
+2. Interface represent's the can-do relationship, which means any class can access any interface.
+   Ex: A dog and A car class can access Vehicle interface.
+3. Java 8th version has introduced the static method's and default method's in the interface.
+4. Java 9th version has introduced the private method's which can be shared in the default method's in the interface.
+5. Functional Interface & lambads (java 8th +): The interface which contains only one abstract method is called functional Interface or SAM(single abstract method), Basically i can annotate using @FunctionalInterface just above the Interface to double confirm with the java compiler that interface is having only one abstract method.
+6. A concreate class can implements multiple interfaces at a time. every method is declared with public modifer in bydefault.
+7. If i define the instance variable's in the Interface, then all those will become public static final implicitly, and i have to initialize the values right after the variable's declaration otherwise javac will throw an error, because there will be no any method block or constructor to initialize the values for the variable's in further. And once after initializing the value to the variable, i can not change the value in further because defined with final keyword.
+8. In the 9th version of the java, private static method's are introduced which can be used inside the static method's in the interface.
+9. A interface can be extended with the multiple interfaces at a time, and any class which is implementing the interface can be extended with multiple interfaces.
+10. If two interfaces are having the default method's with the same name and with the same signature, then javac will enforce me to use only one default method using the InterfaceName.super.method() in the class.

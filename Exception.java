@@ -1,37 +1,46 @@
-import java.util.Scanner;
+@FunctionalInterface
+interface NotificationSender {
+    void sendNotification(String recipent, String message);
+}
 
-public class Exception {
-    // Method to validate weather user entered age is eligible to vote or not.
-    static void checkAge(int ageValue) {
-        if (ageValue < 0 || ageValue == 0) {
-            throw new IllegalArgumentException("Dear User!, Please enter a valid number");
-        }
-        else if (ageValue < 18) {
-            throw new IllegalArgumentException("Dear User!, You are not eligible to vote");
-        }
-        else {
-            System.out.println("Dear User!, You are eligible to vote");
-        }
+// Concreate class - 1
+class EmailSender implements NotificationSender {
+    private String senderAddress;
+
+    EmailSender(String senderAddress) {
+        this.senderAddress = senderAddress;
     }
 
+    @Override
+    public void sendNotification(String recipent, String message) {
+        System.out.println("Address: " + senderAddress + " " + recipent + " " + message);
+    }
+}
+
+class SMSSender implements NotificationSender {
+    private String gatewaynumber;
+
+    SMSSender(String gatewaynumber) {
+        this.gatewaynumber = gatewaynumber;
+    }
+
+    @Override
+    public void sendNotification(String recipent, String message) {
+        System.out.println(gatewaynumber + recipent + message);
+    }
+}
+
+
+public class Exception {
+
     public static void main(String[] args) {
-        int age;
-        Scanner input = new Scanner(System.in);
-        System.out.println("Dear User, Please enter the age value:");
-        age = input.nextInt();
+        // Task: Smart Notification sender.
+        EmailSender mail = new EmailSender("Nandishpark apartments, B-105 flat, Bengalure Karnataka,");
+        mail.sendNotification("Dear Adithya, ",
+                "We are the HDFC bank to delightly say you that your recent withdrawal request is inprogress and it will be completed with in 72 hours");
 
-        // Invoking method checkAge.
-        try {
-            checkAge(age);
-        }
-        catch (IllegalArgumentException e) {
-            System.out.println("OOPS Something went wrong" + e);
-        }
-        finally {
-            // closing the scanner class
-            input.close();
-        }
-
-        System.out.println("Program ended....");
+        SMSSender a = new SMSSender("ASKLOJ9087");
+        a.sendNotification("Deepak",
+                "We are the HDFC bank to delightly say you that your recent withdrawal request is inprogress and it will be completed with in 72 hours");
     }
 }

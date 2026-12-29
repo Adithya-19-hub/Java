@@ -1,41 +1,32 @@
-import java.util.Scanner;
-
-// Our custom exception class.
-class IllegalAgeException extends RuntimeException {
-    public IllegalAgeException(String message) {
-        super(message);
-    }
-}
-
 public class Strings {
+    // Task: Practice the variable arguments
+    // static void addNums(int a, int b) {
+    //     System.out.println("Addition of two nums: " + (a + b));
+    // }
 
-    public static void checkAge(int ageValue) throws IllegalAgeException {
-        if(ageValue < 0 || ageValue == 0) {
-            throw new IllegalAgeException("Dear User, Entered age value should not be zero or less than zero");
+    // static void addNums(int a, int b, int c) {
+    //     System.out.println("Addition of two nums: " + (a + b + c));
+    // }
+
+    static void addNums(int b, int ...arr) { // int[] arr
+        int res = 0;
+        for(int vals: arr) {
+            // res = res + vals;
+            res += vals; // Short Hand syntax.
+            // 1st iteration --> 0 + 1 = 1
+            // res = 1
+            // 2st iteration --> 1 + 2 = 3
+            // res = 3
+            // 3st iteration --> 3 + 3 = 6
+            // res = 6
         }
-        else if(ageValue < 18) {
-            throw new IllegalAgeException("Dear User, You are not eligible to vote in the election as your age is less than 18");
-        }
-        else {
-            System.out.println("Dear User, Your are eligible to vote in the election");
-        }
+        System.out.println(res); // 6
     }
 
-    public static void main(String args[]) {
-        Scanner sc = new Scanner(System.in); // scanner object.
-        System.out.println("Dear User, please enter your age: ");
-        int age = sc.nextInt();
-
-        try {
-            checkAge(age); // Method checkAge is invoked
-        }
-        catch(IllegalAgeException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
-
-        // Normal code after exception occus's
-        System.out.println("code is completed");
-        System.out.println("ThankYou for participating in the context");
-        sc.close(); // closing the scanner class.....
+    public static void main(String[] args) {
+        // Strings.addNums(2, 2);
+        // Strings.addNums(2, 2,3);
+        // Strings.addNums(); // In this case, array will be empty.
+        Strings.addNums(10);
     }
 }
