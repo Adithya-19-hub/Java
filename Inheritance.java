@@ -1,46 +1,60 @@
-// Base class.
-class Vehicle {
-    String regNo;
+// Our first interface in java.
+interface Employee {
+    // String name; // throws error because every variable in the interface is public static final implicitly.
 
-    // Default constructor.
-    Vehicle() {
+    String name = "Adithya";
+    int empId = 101;
+
+    // Abstract method's
+    void work();
+    void discuss();
+
+    // Default method's(Java 8th version)
+    default void employeeIdentity() {
+        System.out.println("Employee's name is adithya and employee's id is EMP-1002");
     }
 
-    Vehicle(String a) {
-        regNo = a;
-        System.out.println("I am basqadqqdwasfasfewee class constructor");
+    // static method's
+    static void employeeCompany() {
+        System.out.println("I am the static method inside the interface");
     }
 
-    // Method's
-    public void start() {
-        System.out.println("Vehicle is started");
+    private void employeeBank() {
+        System.out.println("BankAccount: UBIN");
+        System.out.println("Acc.No: 1986220100567069");
+    }
+}
+
+class Developer implements Employee {
+    @Override
+    public void work() {
+        System.out.println("Employee's are working.....");
+    }
+    
+    @Override
+    public void discuss() {
+        System.out.println("Employee's are discussing.....");
     }
 
-    public void stop() {
-        System.out.println("Vehicle is stopped");
+    @Override
+    public void employeeIdentity() {
+        System.out.println("I am overrided");
     }
 }
 
-// child class
-class Bus extends Vehicle {
-    // After class Vehicle got inherited into sub-class Bus, All the properties and
-    // method's from base class will get inherit into the sub-class.
-
-    int capacity;
-    String busColor;
-
-    Bus(int a, String b) {
-        System.out.println("Hello");
-        // super("KA023197");
-        capacity = a;
-        busColor = b;
-    }
-}
 
 public class Inheritance {
     public static void main(String[] args) {
-        Bus obj = new Bus(100, "Blue");
-        obj.start();
-        Vehicle b = new Vehicle();
+        Developer a = new Developer();
+        // JVM creates the stack frame for the main method and pushes on the stack frame.
+        // and JVM creates one more stack frame when the method work() invokes and it pushes on the top of the main stack frame.
+        // work() method executes......
+        // As execution get's complete, the stack frame for method work() pop-out from the stack.
+        // Now JVM creates one more stack frame for the method employeeIdentity() and pushes on top of the main frame.
+        // employeeIdentity() method executes......
+        // As executes get's complete, the stack frame for method employeeIdentity() pop-out from the stack.
+        a.work();
+        a.employeeIdentity();
+        Employee.employeeCompany();
     }
 }

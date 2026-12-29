@@ -1,28 +1,43 @@
+interface Animal {
+    // Every method is defined with public implicitly.
+    void eat();
+}
+
+interface Dog extends Animal {
+    // Already method eat() has been inherited inside the Dog
+    void dogName();
+}
+
+interface puppy extends Dog {
+    void puppyName();
+}
+
+class Myclass implements puppy {
+    // // Instance variables
+    // int a;
+    // String b;
+
+    @Override
+    public void dogName() {
+        System.out.println("Tieson");
+    }
+    
+    // Below methods are dead codes
+    @Override
+    public void eat() {
+        System.out.println("Eating......");
+    }
+    
+    @Override
+    public void puppyName() {
+        System.out.println("Adithya is puppy");
+    }
+}
+
+
 public class Demo {
     public static void main(String[] args) {
-        String a = "Helajfnjensljgnrlgnernglwsffo";
-        String str = new String(a);
-        System.out.println(a);
-        System.out.println(str);
-        System.out.println(a == str);
-        System.out.println(a.equals(str)); // true
-
-        // intern() method.
-        String checkString = str.intern();
-        System.out.println(a == checkString); // true
-        System.out.println(str == checkString); // false
-
-        String b = new String();
-        System.out.println(b);
-
-        // Jagged array.
-        int[][] arr = new int[2][3];
-        System.out.println(arr);
-        System.out.println(arr[0]);
-        System.out.println(arr[1]);
-        System.out.println(arr[0][0]);
-        System.out.println(arr[1][2]);
-
-        System.out.println("Buggy code");
+        Myclass obj1 = new Myclass();
+        obj1.dogName();
     }
 }

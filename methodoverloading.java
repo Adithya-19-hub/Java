@@ -1,50 +1,65 @@
-class Calculator {
-    // Method overloading using custom method's
-    static int add(int a, int b) {
-        return a + b;
+abstract class Employee {
+    protected String empName;
+    protected int id;
+
+    Employee(String name, int empId) {
+        empName = name;
+        id = empId;
     }
 
-    static long add(long a, long b) {
-        return a + b;
+    // concreate method.
+    void displayInfo() {
+        System.out.println("Employee name is: " + empName + " id is: " + id);
     }
 
-    static int add(int a, int b, int c) {
-        return a + b + c;
+    // Abstract method.
+    public abstract double calculateSalary();
+}
+
+// Sub-class
+class Fulltimeemployee extends Employee {
+    private double montlySalary;
+    private double bonus;
+
+    Fulltimeemployee(String name, int id, double montlySalary, double bonus) {
+        super(name, id);
+        this.montlySalary = montlySalary;
+        this.bonus = bonus;
     }
 
-    static int add(int a, int b, int c, int d) {
-        return a + b + c + d;
+    @Override
+    public double calculateSalary() {
+        return montlySalary + bonus;
+    }
+}
+
+// sub-class
+class ContractEmployee extends Employee {
+    private double hourlyRate;
+    private int hoursWorked;
+
+    ContractEmployee(String name, int id, double amount, int hrsworked) {
+        super(name, id);
+        hourlyRate = amount;
+        hoursWorked = hrsworked;
     }
 
-    static float add(float a, float b, float c, float d, float e) {
-        return a + b + c + d + e;
+    @Override
+    public double calculateSalary() {
+        return hourlyRate * hoursWorked;
     }
+}
 
-    // Bonus challenge question.
-    static void add(int[] nums) {
-        // System.out.println(nums[0] + nums[1] + nums[2]);
-        int sum = 0;
-        for (int a = 0; a < nums.length; a++) {
-            sum += nums[a];
-        }
-        System.out.println(sum);
-    }
+public class methodoverloading {
+    public static void main(String[] args) {
+        // Design payroll module or system that manages multiple employee's (Fulltime,
+        // contrast)
+        Fulltimeemployee obj1 = new Fulltimeemployee("Adithya", 101, 12000.00, 500.00);
+        obj1.displayInfo();
+        System.out.println(obj1.calculateSalary());
 
-    public static void main(String args[]) {
-        int result1 = add(2, 2);
-        int result2 = add(2, 2, 2);
-        int result3 = add(2, 2, 2, 2);
-        float result4 = add(2.2F, 2.2F, 2.2F, 2.2F, 2.2F);
-        int[] arr = new int[3];
-        arr[0] = 100;
-        arr[1] = 100;
-        arr[2] = 100;
-        System.out.println(result1);
-        System.out.println(result2);
-        System.out.println(result3);
-        System.out.println(result4);
-        add(arr);
-        // Bonus result
-        // System.out.println(bonus);
+        ContractEmployee obj2 = new ContractEmployee("Rohit", 202, 300.00, 8);
+        obj2.displayInfo();
+        System.out.println(obj2.calculateSalary());
     }
 }
